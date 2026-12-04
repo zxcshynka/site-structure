@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Структура сайту</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #f2f2f2;
+        }
+        header, footer {
+            background: #2f4858;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+        }
+        nav {
+            background: #51666c;
+            position: sticky;
+            top: 0;
+        }
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 12px;
+        }
+        nav a { color: #fff; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+            align-items: flex-start;
+        }
+        aside {
+            width: 250px;
+            background: #dde6e9;
+            padding: 15px;
+        }
+        main {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+        }
+        h2, h3 { scroll-margin-top: 110px; }
+        @media (max-width: 700px) {
+            .container { flex-direction: column; align-items: stretch; }
+            aside { width: auto; }
+            nav { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <h1>Основи веброзробки</h1>
+        <p>Приклад побудови структури сайту</p>
+    </header>
+
+    <nav aria-label="Головна навігація">
+        <ul>
+            <li><a href="#internet">Інтернет</a></li>
+            <li><a href="#html">HTML</a></li>
+            <li><a href="#css">CSS</a></li>
+            <li><a href="#js">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <aside>
+            <h2>Зміст</h2>
+            <ul>
+                <li><a href="#internet">Як працює Інтернет</a>
+                    <ul>
+                        <li><a href="#browser">Браузер і сервер</a></li>
+                    </ul>
+                </li>
+                <li><a href="#html">Мова HTML</a>
+                    <ul>
+                        <li><a href="#tags">Теги та атрибути</a></li>
+                        <li><a href="#semantic">Семантичні теги</a></li>
+                    </ul>
+                </li>
+                <li><a href="#css">Каскадні стилі CSS</a></li>
+                <li><a href="#js">Мова JavaScript</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <article>
+                <section>
+                    <h2 id="internet">Як працює Інтернет</h2>
+                    <p>Інтернет — це всесвітня мережа, яка об’єднує мільярди пристроїв. Вони обмінюються даними за спільними правилами, які називаються протоколами. Завдяки цьому комп’ютер в одній країні може отримати сторінку із сервера в іншій за частки секунди.</p>
+                    <p>Кожен пристрій у мережі має IP-адресу. Людям незручно запам’ятовувати числа, тому використовують доменні імена, а система DNS перетворює їх на адреси.</p>
+
+                    <h3 id="browser">Браузер і сервер</h3>
+                    <p>Коли користувач вводить адресу сайту, браузер надсилає запит на сервер. Сервер повертає відповідь: HTML-документ, стилі, скрипти та зображення. Браузер обробляє ці файли й показує готову сторінку.</p>
+                </section>
+
+                <section>
+                    <h2 id="html">Мова HTML</h2>
+                    <p>HTML — це мова розмітки гіпертексту. Вона описує структуру сторінки: де розміщені заголовки, абзаци, списки, таблиці, посилання та зображення.</p>
+
+                    <h3 id="tags">Теги та атрибути</h3>
+                    <p>Розмітка складається з тегів. Більшість із них парні: є відкривальний і закривальний тег. Атрибути задають додаткові властивості елемента, наприклад адресу посилання або опис зображення.</p>
+
+                    <h3 id="semantic">Семантичні теги</h3>
+                    <p>Семантичні теги пояснюють призначення частин сторінки. Вони роблять код зрозумілішим, допомагають пошуковим системам і програмам читання з екрана.</p>
+                    <ul>
+                        <li><strong>header</strong> — шапка сторінки або розділу;</li>
+                        <li><strong>nav</strong> — блок навігації;</li>
+                        <li><strong>aside</strong> — бічна панель із додатковою інформацією;</li>
+                        <li><strong>main</strong> — основний вміст сторінки;</li>
+                        <li><strong>section</strong> — тематичний розділ;</li>
+                        <li><strong>article</strong> — самостійний матеріал;</li>
+                        <li><strong>footer</strong> — підвал сторінки або розділу.</li>
+                    </ul>
+                    <p><a href="#top">На початок сторінки</a></p>
+                </section>
+
+                <section>
+                    <h2 id="css">Каскадні стилі CSS</h2>
+                    <p>CSS відповідає за зовнішній вигляд сторінки: кольори, шрифти, відступи та розташування блоків. Стилі можна записати в атрибуті елемента, у тезі style або в окремому файлі.</p>
+                    <p>Окремий файл зручний тим, що одні й ті самі правила можна застосувати до багатьох сторінок. За допомогою медіазапитів сайт пристосовують до екранів різного розміру.</p>
+                </section>
+
+                <section>
+                    <h2 id="js">Мова JavaScript</h2>
+                    <p>JavaScript — це мова програмування, яка робить сторінки інтерактивними. З її допомогою перевіряють форми, створюють меню та слайдери, оновлюють дані без перезавантаження сторінки.</p>
+                    <p>Разом HTML, CSS і JavaScript утворюють основу сучасної веброзробки: перша мова задає структуру, друга — оформлення, третя — поведінку.</p>
+                    <p><a href="#top">На початок сторінки</a></p>
+                </section>
+            </article>
+        </main>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Основи веброзробки</p>
+    </footer>
+
+</body>
+</html>
